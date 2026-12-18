@@ -1,25 +1,13 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { products as catalogueProducts } from '@/data/products';
 
-const products = [
-  { name: 'Architectural Profiles', image: '/products/architectural-profiles.png' },
-  { name: 'Automotive Profiles', image: '/products/automotive-profiles.png' },
-  { name: 'Bus Body Profiles', image: '/products/bus-body-profiles.png' },
-  { name: 'Railway Profiles', image: '/products/railway-profiles.png' },
-  { name: 'Container Seals', image: '/products/container-seals.png' },
-  { name: 'Co-Extruded Profiles', image: '/products/co-extruded-profiles.png' },
-  { name: 'Edge Protectors', image: '/products/edge-protectors.png' },
-  { name: 'Electrical Panel Profiles', image: '/products/electrical-panel-profiles.png' },
-  { name: 'Expansion Joints', image: '/products/expansion-joints.png' },
-  { name: 'Flocked Glass Run Channel', image: '/products/flocked-glass-run-channel.png' },
-  { name: 'Miscellaneous Profiles', image: '/products/miscellaneous-profiles.png' },
-  { name: 'Molded Corners', image: '/products/molded-corners.png' },
-  { name: 'Pipe Clamping Gaskets', image: '/products/pipe-clamping-gaskets.png' },
-  { name: 'Silicone Rubber Profiles', image: '/products/silicone-rubber-profiles.png' },
-  { name: 'Sponge Rubber Profiles', image: '/products/sponge-rubber-profiles.png' },
-  { name: 'Sponge Solid Strips', image: '/products/sponge-solid-strips-pipes-cords.jpg' },
-  { name: 'Windows Rubber Profiles', image: '/products/windows-rubber-profiles.png' },
-];
+// The catalogue defines the canonical slugs. Smaller JPGs are provided for homepage thumbnails.
+const products = catalogueProducts.map((product) => ({
+  name: product.name,
+  slug: product.slug,
+  image: product.image.replace(/\.png$/, '.jpg'),
+}));
 
 const loopedProducts = [...products, ...products, ...products];
 const CARD_WIDTH = 320;
@@ -97,9 +85,11 @@ export default function ProductsPreview() {
           style={{ display: 'flex', gap: GAP, overflowX: 'auto', scrollBehavior: 'smooth', paddingLeft: 72, paddingRight: 72, scrollbarWidth: 'none' }}
         >
           {loopedProducts.map((product, index) => (
-            <div
+            <a
               key={index}
-              style={{ flexShrink: 0, width: CARD_WIDTH, borderRadius: 16, overflow: 'hidden', background: '#1a1a1a', position: 'relative', cursor: 'pointer' }}
+              href={`/products/${product.slug}`}
+              aria-label={`View ${product.name}`}
+              style={{ flexShrink: 0, width: CARD_WIDTH, borderRadius: 16, overflow: 'hidden', background: '#1a1a1a', position: 'relative', cursor: 'pointer', display: 'block', textDecoration: 'none' }}
               onMouseEnter={e => {
                 const img = e.currentTarget.querySelector('img') as HTMLElement;
                 if (img) img.style.transform = 'scale(1.06)';
@@ -109,12 +99,12 @@ export default function ProductsPreview() {
                 if (img) img.style.transform = 'scale(1)';
               }}
             >
-              <img src={product.image} alt={product.name} style={{ width: '100%', height: 400, objectFit: 'cover', objectPosition: 'center center', display: 'block', transition: 'transform 0.5s ease', transform: 'scale(1)' }}/>
+              <img src={product.image} alt={product.name} loading={index < 4 ? 'eager' : 'lazy'} decoding="async" width={320} height={400} style={{ width: '100%', height: 400, objectFit: 'cover', objectPosition: 'center center', display: 'block', transition: 'transform 0.5s ease', transform: 'scale(1)' }}/>
               <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '40px 20px 20px', background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%)' }}>
                 <div style={{ width: 20, height: 2, background: '#1B91FF', marginBottom: 8 }}/>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#fff', letterSpacing: '1px', textTransform: 'uppercase', fontFamily: 'var(--font-barlow)' }}>{product.name}</div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
 
