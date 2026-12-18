@@ -19,7 +19,7 @@ const industries = [
   },
   {
     name: "Railways & Mass Transit",
-    description: "EN45545 fire retardant profiles for metros and trains",
+    description: "Engineered sealing profiles for metros and trains",
     image: "https://images.pexels.com/photos/27826200/pexels-photo-27826200.jpeg?w=800&q=80",
   },
   {
@@ -43,6 +43,8 @@ const industries = [
     image: "/infrastructure.jpeg",
   },
 ];
+
+const industrySlugs = ["automotive","roadways","architecture","railways","shipping","power-distribution","mining","infrastructure"];
 
 const cardVariants = {
   hidden: { opacity: 0, y: 32 },
@@ -94,9 +96,12 @@ export default function IndustriesSection() {
         }}
       >
         {industries.map((industry, i) => (
-          <div
+          <a
             key={i}
+            href={`/industries/${industrySlugs[i]}`}
+            aria-label={`Explore ${industry.name} applications`}
             style={{
+              display: 'block', textDecoration: 'none',
               position: 'relative',
               borderRadius: 16,
               overflow: 'hidden',
@@ -126,6 +131,10 @@ export default function IndustriesSection() {
             <img
               src={industry.image}
               alt={industry.name}
+              loading="lazy"
+              decoding="async"
+              width={400}
+              height={340}
               style={{
                 width: '100%', height: '100%', objectFit: 'cover', display: 'block',
                 transition: 'transform 0.5s ease',
@@ -149,13 +158,13 @@ export default function IndustriesSection() {
                 <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)', fontFamily: 'var(--font-inter)', lineHeight: 1.5, marginBottom: 10 }}>
                   {industry.description}
                 </div>
-                <a href='#' style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#1B91FF', fontSize: 12, fontWeight: 700, fontFamily: 'var(--font-barlow)', textDecoration: 'none' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#1B91FF', fontSize: 12, fontWeight: 700, fontFamily: 'var(--font-barlow)', textDecoration: 'none' }}>
                   View Applications
                   <svg width='12' height='12' viewBox='0 0 14 14' fill='none'><path d='M3 7H11M7 3L11 7L7 11' stroke='#1B91FF' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round'/></svg>
-                </a>
+                </span>
               </div>
             </div>
-          </div>
+          </a>
         ))}
       </motion.div>
 

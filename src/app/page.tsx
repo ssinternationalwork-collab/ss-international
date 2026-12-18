@@ -6,7 +6,6 @@ import IndustriesSection from '@/components/IndustriesSection';
 import TechnologiesCarousel from '@/components/TechnologiesCarousel';
 import ProductsPreview from '@/components/ProductsPreview';
 import GlobalReach from '@/components/GlobalReach';
-import QualityStrip from '@/components/QualityStrip';
 import FAQSection from '@/components/FAQSection';
 import HomeCTAv2 from '@/components/HomeCTAv2';
 import Footer from '@/components/Footer';
@@ -23,7 +22,7 @@ export default function Home() {
       <IndustriesSection />
       <ProductsPreview />
       <TechnologiesCarousel />
-      <QualityStrip />
+      {/* Event preview: QualityStrip component is retained but not shown on the homepage. */}
       <GlobalReach />
       <FAQSection />
       <HomeCTAv2 />

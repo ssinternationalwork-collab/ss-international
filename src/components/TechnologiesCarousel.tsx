@@ -12,6 +12,10 @@ const FEATURES = [
   { id: 'testing', num: '08', label: 'Testing & Validation', image: '/testing-validation.png', description: 'Full in-house lab — Rheometer, Tensile Machine, Shore A Hardness, Ageing Oven.' },
 ];
 
+// Serve the existing PNGs through Next.js's built-in on-demand image optimizer.
+// 750px covers the displayed image size without downloading multi-megabyte originals.
+const optimizedImage = (path: string) => `/_next/image?url=${encodeURIComponent(path)}&w=750&q=75`;
+
 export default function TechnologiesCarousel() {
   const [active, setActive] = useState(0);
 
@@ -76,8 +80,11 @@ export default function TechnologiesCarousel() {
             <div style={{ borderRadius: 20, overflow: 'hidden', aspectRatio: '4/3', position: 'relative' }}>
               <img
                 key={active}
-                src={FEATURES[active].image}
+                src={optimizedImage(FEATURES[active].image)}
                 alt={FEATURES[active].label}
+                width={750}
+                height={563}
+                decoding="async"
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
