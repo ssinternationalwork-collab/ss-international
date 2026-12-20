@@ -3,14 +3,32 @@ import { useEffect, useState } from "react";
 
 const WORDS = ["Automotive", "Railways", "Architecture", "Mining", "Shipping", "Power"];
 
+// Industrial imagery from SSI's existing project assets, not ALP Overseas photographs.
+const HERO_IMAGES = [
+  { src: "/seamless-vulcanization.png", position: "center 44%" },
+  { src: "/products/automotive-profiles.png", position: "center center" },
+  { src: "/products/sponge-rubber-profiles.png", position: "center center" },
+];
+
+const optimizedHeroImage = (src: string) =>
+  `/_next/image?url=${encodeURIComponent(src)}&w=1920&q=75`;
+
 export default function HeroSection() {
   const [idx, setIdx] = useState(0);
+  const [imageIndex, setImageIndex] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 100);
     return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setImageIndex((current) => (current + 1) % HERO_IMAGES.length);
+    }, 6000);
+    return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -33,24 +51,32 @@ export default function HeroSection() {
       flexDirection: "column",
       fontFamily: "var(--font-barlow)",
     }}>
-      <div style={{
-        position: "absolute", inset: 0, zIndex: 0,
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr 1fr 1fr",
-      }}>
-        <img src="https://images.unsplash.com/photo-1714504904786-b6732390b206?w=1200&q=80"
-          className="hero-img" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} alt="" />
-        <img src="https://images.unsplash.com/photo-1683470156390-703e9313dab6?w=1200&q=80"
-          className="hero-img" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} alt="" />
-        <img src="https://images.unsplash.com/photo-1600684249816-38cdfcf95c17?w=1200&q=80"
-          className="hero-img" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} alt="" />
-        <img src="https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?w=1200&q=80"
-          className="hero-img" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} alt="" />
+      {/* Full-bleed industrial photographs instead of the former four-column collage. */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 0, background: "#141414" }}>
+        {HERO_IMAGES.map((image, i) => (
+          <img
+            key={image.src}
+            src={optimizedHeroImage(image.src)}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            width={1920}
+            height={1080}
+            style={{
+              position: "absolute", inset: 0, width: "100%", height: "100%",
+              objectFit: "cover", objectPosition: image.position, display: "block",
+              opacity: imageIndex === i ? 1 : 0,
+              transform: imageIndex === i ? "scale(1.04)" : "scale(1)",
+              transition: "opacity 0.8s ease, transform 6s ease",
+            }}
+          />
+        ))}
       </div>
 
       <div style={{
         position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none",
-        background: "linear-gradient(to right, rgba(5,8,15,0) 0%, rgba(5,8,15,0.35) 22%, rgba(5,8,15,0.35) 28%, rgba(5,8,15,0) 35%, rgba(5,8,15,0) 40%, rgba(5,8,15,0.35) 47%, rgba(5,8,15,0.35) 53%, rgba(5,8,15,0) 60%, rgba(5,8,15,0) 65%, rgba(5,8,15,0.35) 72%, rgba(5,8,15,0.35) 78%, rgba(5,8,15,0) 85%)",
+        background: "linear-gradient(to right, rgba(5,8,15,0.78) 0%, rgba(5,8,15,0.58) 50%, rgba(5,8,15,0.68) 100%)",
       }}/>
 
       <div style={{
@@ -180,11 +206,7 @@ export default function HeroSection() {
 
       <style>{`
         @keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.7)}50%{opacity:1;transform:scaleY(1)}}
-        @keyframes ambientZoom{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
-        .hero-img{animation:ambientZoom 24s ease-in-out infinite}
-        .hero-img:nth-child(2){animation-delay:-6s}
-        .hero-img:nth-child(3){animation-delay:-12s}
-        .hero-img:nth-child(4){animation-delay:-18s}
+        @media (prefers-reduced-motion: reduce){.ssi-hero-image{transition:none !important}}
       `}</style>
     </section>
   );
