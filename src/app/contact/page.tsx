@@ -31,7 +31,7 @@ export default function ContactPage() {
                   {[
                     { label: 'Phone', value: '+91 95993 99493', href: 'tel:+919599399493' },
                     { label: 'Email', value: 'info@ssinternationalpolymers.com', href: 'mailto:info@ssinternationalpolymers.com' },
-                    { label: 'Address', value: 'Industrial Area, Baghpat, Uttar Pradesh — 250 609, India', href: null },
+                    { label: 'Address', value: 'C-24, UPSIDC Industrial Area, Baghpat, Uttar Pradesh 250609, India', href: null },
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: 8 }}>
                       <span style={{ fontSize: 14, fontWeight: 700, color: '#141414', fontFamily: 'var(--font-barlow)', minWidth: 70 }}>{item.label}:</span>
@@ -48,8 +48,8 @@ export default function ContactPage() {
               {/* Map */}
               <div style={{ borderRadius: 16, overflow: 'hidden', height: 260, border: '1px solid #e8e8e8' }}>
                 <iframe
-                  src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112070.45!2d77.22!3d28.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390c5f6b8e000001%3A0x1!2sBaghpat%2C+Uttar+Pradesh!5e0!3m2!1sen!2sin!4v1'
-                  width='100%' height='260' style={{ border: 0, display: 'block' }} allowFullScreen loading='lazy'
+                  src='https://www.google.com/maps?q=C-24%2C%20UPSIDC%20Industrial%20Area%2C%20Baghpat%2C%20Uttar%20Pradesh%20250609%2C%20India&output=embed'
+                  title='SS International factory location in Baghpat' width='100%' height='260' style={{ border: 0, display: 'block' }} allowFullScreen loading='lazy'
                 />
               </div>
             </div>
