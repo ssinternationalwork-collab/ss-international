@@ -1,104 +1,96 @@
 "use client";
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Industries", href: "/industries" },
+  { label: "Products", href: "/products" },
+  { label: "Quality", href: "/quality-assurance" },
+  { label: "About", href: "/about" },
+];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [lastY, setLastY] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      if (currentY < 10) {
-        setVisible(true);
-      } else if (currentY > lastY) {
-        setVisible(false);
-      } else {
-        setVisible(true);
-      }
-      setLastY(currentY);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (menuOpen || y < 140 || y < lastY - 5) setVisible(true);
+      else if (y > lastY + 5) setVisible(false);
+      lastY = y;
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastY]);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    if (window.innerWidth <= 960) document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 960) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
 
   return (
     <motion.nav
-      animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
-      initial={{ y: -80, opacity: 0 }}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
-      style={{
-        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-        padding: '0 72px',
-        minHeight: 120,
-        display: 'grid',
-        gridTemplateColumns: '1fr auto 1fr',
-        alignItems: 'center',
-        background: scrolled ? 'rgba(255,255,255,0.97)' : '#ffffff',
-        borderBottom: scrolled ? '1px solid #e8e8e8' : '1px solid #f0f0f0',
-        backdropFilter: scrolled ? 'blur(12px)' : 'none',
-        transition: 'background 0.3s ease, border-color 0.3s ease',
-        fontFamily: 'var(--font-barlow)',
-      }}
+      className="ssi-nav"
+      aria-label="Main navigation"
+      animate={{ y: menuOpen || visible ? 0 : -120 }}
+      initial={false}
+      transition={{ duration: 0.25, ease: "easeInOut" }}
+      style={{ background: scrolled ? "rgba(255,255,255,0.98)" : "#FFFFFF" }}
     >
-
-      <div style={{ display: 'flex', alignItems: 'center' }}>
-        <a href='/' style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-          <img src='/logo_ssi_full.png' alt='SS International' style={{ height: 92, width: 'auto' }}/>
-        </a>
-      </div>
-
-      <div style={{ display: "flex", alignItems: "center", gap: 40 }}>
-        {[
-          { label: 'Home', href: '/' },
-          { label: 'Industries', href: '/industries' },
-          { label: 'Products', href: '/products' },
-          { label: 'Quality', href: '/quality-assurance' },
-          { label: 'About', href: '/about' },
-        ].map(l => (
-          <a key={l.label} href={l.href} style={{
-            color: "#555", fontSize: 13.5, fontWeight: 600,
-            letterSpacing: "0.3px", cursor: "pointer",
-            textDecoration: "none",
-            transition: "color 0.2s",
-            padding: "4px 0",
-            borderBottom: "1.5px solid transparent",
-            whiteSpace: "nowrap",
-          }}
-            onMouseEnter={e => {
-              e.currentTarget.style.color = "#141414";
-              e.currentTarget.style.borderBottomColor = "#1B91FF";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.color = "#555";
-              e.currentTarget.style.borderBottomColor = "transparent";
-            }}
-          >{l.label}</a>
+      <Link href="/" className="ssi-nav-logo" aria-label="SS International home" onClick={() => setMenuOpen(false)}>
+        <img src="/logo_ssi_full.png" alt="SS International" width={190} height={92} />
+      </Link>
+      <div className="ssi-nav-links">
+        {links.map((link) => (
+          <Link href={link.href} key={link.href}>{link.label}</Link>
         ))}
       </div>
-
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <a href='/contact' style={{
-          background: '#1B91FF', color: '#fff',
-          padding: '10px 24px', borderRadius: 50,
-          fontSize: 13, fontWeight: 700,
-          fontFamily: 'var(--font-barlow)',
-          textDecoration: 'none',
-          display: 'flex', alignItems: 'center', gap: 8,
-          letterSpacing: '0.3px',
-        }}>
-          Contact Us
-          <svg width='14' height='14' viewBox='0 0 14 14' fill='none'><path d='M3 7H11M7 3L11 7L7 11' stroke='#fff' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round'/></svg>
-        </a>
+      <Link href="/contact" className="ssi-nav-cta">
+        Contact Us <span aria-hidden="true">→</span>
+      </Link>
+      <button
+        type="button"
+        className="ssi-nav-toggle"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-controls="ssi-mobile-menu"
+        aria-expanded={menuOpen}
+        onClick={() => { setMenuOpen((value) => !value); setVisible(true); }}
+      >
+        {menuOpen ? (
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+        ) : (
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+        )}
+      </button>
+      <div id="ssi-mobile-menu" className="ssi-nav-mobile" hidden={!menuOpen}>
+        {links.map((link) => (
+          <Link href={link.href} key={link.href} onClick={() => setMenuOpen(false)}>{link.label}<span aria-hidden="true">→</span></Link>
+        ))}
+        <Link href="/contact" className="ssi-nav-mobile-contact" onClick={() => setMenuOpen(false)}>
+          Contact Us <span aria-hidden="true">→</span>
+        </Link>
       </div>
-
     </motion.nav>
   );
 }
