@@ -6,7 +6,7 @@ import type { ProductDetail } from '@/data/product-details';
 
 export default function ProductDetailPage({ product }: { product: ProductDetail }) {
   return (
-    <main style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
+    <main className="ssi-detail-page" style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
       <section style={{ padding: '170px 72px 82px', background: '#F8F8F8', borderBottom: '1px solid #E8E8E8' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '0.92fr 1.08fr', gap: 72, alignItems: 'center' }}>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.25,0.46,0.45,0.94] }}>

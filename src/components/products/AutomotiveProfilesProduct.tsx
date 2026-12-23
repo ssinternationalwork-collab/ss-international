@@ -8,7 +8,7 @@ export default function AutomotiveProfilesProduct() {
   const p = automotiveProfileDetail;
 
   return (
-    <main style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
+    <main className="ssi-detail-page" style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
       <section style={{ padding: '175px 72px 86px', background: '#F8F8F8', borderBottom: '1px solid #E8E8E8' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '0.92fr 1.08fr', gap: 72, alignItems: 'center' }}>
           <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.25,0.46,0.45,0.94] }}>

@@ -12,7 +12,7 @@ const cardVariants = {
 
 export default function ProductsOverview() {
   return (
-    <main style={{ background: '#F8F8F8', fontFamily: 'var(--font-barlow)' }}>
+    <main className="ssi-catalog-page" style={{ background: '#F8F8F8', fontFamily: 'var(--font-barlow)' }}>
       <section style={{ padding: '190px 72px 96px', background: '#FFFFFF', borderBottom: '1px solid #E8E8E8' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.25,0.46,0.45,0.94] }}>
