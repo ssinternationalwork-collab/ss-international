@@ -1,7 +1,7 @@
 'use client';
 export default function Footer() {
   return (
-    <footer style={{ background: '#e7ecf5', fontFamily: 'var(--font-inter)' }}>
+    <footer className="ssi-footer" style={{ background: '#e7ecf5', fontFamily: 'var(--font-inter)' }}>
       {/* Main footer grid */}
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '64px 72px 40px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr 1fr', gap: 48, marginBottom: 56 }}>

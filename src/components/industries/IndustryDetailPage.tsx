@@ -6,7 +6,7 @@ import type { IndustryDetail } from '@/data/industry-details';
 
 export default function IndustryDetailPage({ industry }: { industry: IndustryDetail }) {
   return (
-    <main style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
+    <main className="ssi-detail-page" style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
       <section style={{ position: 'relative', minHeight: 720, padding: '120px 72px 72px', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
         <img src={industry.heroImage} alt={`${industry.eyebrow} sealing application`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(8,10,14,0.24) 0%, rgba(8,10,14,0.78) 100%)' }} />

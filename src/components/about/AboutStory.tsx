@@ -1,6 +1,6 @@
 export default function AboutStory() {
   return (
-    <section style={{
+    <section className="ssi-about-story" style={{
       background: "#fff",
       padding: "100px 72px",
       fontFamily: "var(--font-barlow)",
