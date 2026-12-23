@@ -776,7 +776,7 @@ export default function CustomerRegistrationPage() {
                 {cb3 && <span style={{ color: '#fff', fontSize: 12, fontWeight: 700, lineHeight: 1 }}>✓</span>}
               </span>
               <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.9)', lineHeight: 1.7, fontFamily: 'var(--font-inter)', fontWeight: 600 }}>
-                I have read and agree to the Privacy Policy and Terms & Conditions of SS International Industries LLP and consent to the processing of my information for customer registration, business communication, and statutory compliance purposes. <span style={{ color: '#ff6b6b' }}>*</span>
+                I consent to SS International Industries LLP using the business details and documents I provide to assess my customer registration and contact me about this application. I can ask questions about my information by emailing info@ssinternationalpolymers.com. <span style={{ color: '#ff6b6b' }}>*</span>
               </span>
             </label>
             {e('cb3') && <div style={{ fontSize: 11, color: '#ff6b6b', marginTop: 4, marginLeft: 32 }}>{e('cb3')}</div>}
@@ -799,21 +799,8 @@ export default function CustomerRegistrationPage() {
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <img src='/logo_ssi_full.png' alt='SS International' style={{ height: 142, width: 'auto', display: 'block' }} />
             </div>
-            <div style={{ display: 'flex', gap: 10 }}>
-              <a href='https://share.google/9QyRJyCJarsDpP9oP' target='_blank' rel='noopener noreferrer' style={{ width: 40, height: 40, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
-                <svg width='20' height='20' viewBox='0 0 48 48'>
-                  <path fill='#FFC107' d='M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z'/>
-                  <path fill='#FF3D00' d='M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z'/>
-                  <path fill='#4CAF50' d='M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z'/>
-                  <path fill='#1976D2' d='M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z'/>
-                </svg>
-              </a>
-              <a href="https://www.linkedin.com/company/ssinternationalindustries/" target="_blank" rel="noopener noreferrer" style={{ width: 40, height: 40, borderRadius: '50%', background: '#0077b5', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2" fill="#fff"/></svg>
-              </a>
-              <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <a href="https://www.linkedin.com/company/ssinternationalindustries/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: NAVY, textDecoration: 'underline', fontWeight: 700 }}>LinkedIn ↗</a>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
