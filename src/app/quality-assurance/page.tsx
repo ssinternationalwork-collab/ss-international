@@ -1,19 +1,6 @@
-import type { Metadata } from 'next';
-import Nav from '@/components/Nav';
-import Footer from '@/components/Footer';
-import QualityAssurancePage from '@/components/quality/QualityAssurancePage';
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: 'Quality Assurance | SS International',
-  description: 'Quality assurance at SS International: requirement review, process control, profile inspection, documentation and repeat-production consistency for engineered rubber profiles.',
-};
-
-export default function QualityAssuranceRoute() {
-  return (
-    <>
-      <Nav />
-      <QualityAssurancePage />
-      <Footer />
-    </>
-  );
+// Temporarily unpublished. Return a true 404 so search engines can remove the URL.
+export default function QualityAssurancePage() {
+  notFound();
 }
