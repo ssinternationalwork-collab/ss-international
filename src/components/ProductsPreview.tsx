@@ -24,9 +24,10 @@ export default function ProductsPreview() {
 
   const scroll = (dir: number) => {
     if (!scrollRef.current) return;
-    const total = (CARD_WIDTH + GAP) * products.length;
+    const cardWidth = scrollRef.current.firstElementChild?.getBoundingClientRect().width ?? CARD_WIDTH;
+    const total = (cardWidth + GAP) * products.length;
     const current = scrollRef.current.scrollLeft;
-    const next = current + dir * (CARD_WIDTH + GAP);
+    const next = current + dir * (cardWidth + GAP);
 
     if (dir === 1 && next >= total * 2) {
       scrollRef.current.style.scrollBehavior = 'auto';
@@ -46,7 +47,7 @@ export default function ProductsPreview() {
   };
 
   return (
-    <section style={{ background: '#f5f5f3', padding: '100px 0 80px', fontFamily: 'var(--font-barlow)' }}>
+    <section className="ssi-products-preview" style={{ background: '#f5f5f3', padding: '100px 0 80px', fontFamily: 'var(--font-barlow)' }}>
       <div style={{ padding: '0 72px', marginBottom: 60 }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
@@ -87,6 +88,7 @@ export default function ProductsPreview() {
           {loopedProducts.map((product, index) => (
             <a
               key={index}
+              data-product-card
               href={`/products/${product.slug}`}
               aria-label={`View ${product.name}`}
               style={{ flexShrink: 0, width: CARD_WIDTH, borderRadius: 16, overflow: 'hidden', background: '#1a1a1a', position: 'relative', cursor: 'pointer', display: 'block', textDecoration: 'none' }}

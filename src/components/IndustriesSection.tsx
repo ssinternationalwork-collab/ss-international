@@ -58,7 +58,7 @@ const gridVariants = {
 
 export default function IndustriesSection() {
   return (
-    <section style={{
+    <section className="ssi-home-industries" style={{
       background: "#141414",
       padding: "100px 72px 80px",
       fontFamily: "var(--font-barlow)",

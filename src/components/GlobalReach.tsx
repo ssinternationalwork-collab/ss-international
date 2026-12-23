@@ -60,6 +60,14 @@ export default function GlobalReach() {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [Globe, setGlobe] = useState<any>(null);
   const [visibleRouteCount, setVisibleRouteCount] = useState(0);
+  const [globeSize, setGlobeSize] = useState(600);
+
+  useEffect(() => {
+    const resizeGlobe = () => setGlobeSize(Math.min(600, Math.max(280, window.innerWidth - 48)));
+    resizeGlobe();
+    window.addEventListener('resize', resizeGlobe);
+    return () => window.removeEventListener('resize', resizeGlobe);
+  }, []);
 
   useEffect(() => {
     import('react-globe.gl').then((mod) => setGlobe(() => mod.default));
@@ -135,7 +143,7 @@ export default function GlobalReach() {
   ];
 
   return (
-    <section ref={sectionRef} style={{
+    <section className="ssi-global-reach" ref={sectionRef} style={{
       background: '#0f0f0f',
       fontFamily: 'var(--font-barlow)',
       padding: '100px 72px',
@@ -182,8 +190,8 @@ export default function GlobalReach() {
         {Globe && (
           <Globe
             ref={globeRef}
-            width={600}
-            height={600}
+            width={globeSize}
+            height={globeSize}
             backgroundColor="rgba(0,0,0,0)"
             globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
             bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
