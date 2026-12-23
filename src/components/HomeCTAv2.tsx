@@ -1,6 +1,8 @@
 'use client';
+import { useEnquiryForm } from '@/hooks/useEnquiryForm';
 
 export default function HomeCTAv2() {
+  const { sending, feedback, submitEnquiry } = useEnquiryForm('homepage');
   return (
     <section className="ssi-home-cta" style={{ background: '#f5f5f3', padding: '56px 72px', fontFamily: 'var(--font-barlow)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -46,7 +48,7 @@ export default function HomeCTAv2() {
             </div>
           </div>
           <div style={{ position: 'relative', zIndex: 2, padding: '36px 40px', display: 'flex', alignItems: 'center' }}>
-            <div style={{
+            <form onSubmit={submitEnquiry} style={{
               width: '100%',
               background: 'rgba(20,20,30,0.92)',
               backdropFilter: 'blur(12px)',
@@ -63,7 +65,7 @@ export default function HomeCTAv2() {
                 ].map((f, i) => (
                   <div key={i} style={{ position: 'relative' }}>
                     <div style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}>{f.icon}</div>
-                    <input placeholder={f.placeholder} style={{ width: '100%', padding: '11px 12px 11px 34px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 9, fontSize: 12.5, fontFamily: 'var(--font-inter)', color: '#fff', outline: 'none', boxSizing: 'border-box' }}/>
+                    <input name={['name', 'company', 'email', 'phone'][i]} type={i === 2 ? 'email' : i === 3 ? 'tel' : 'text'} required={i !== 3} maxLength={180} autoComplete={['name', 'organization', 'email', 'tel'][i]} aria-label={f.placeholder} placeholder={f.placeholder} style={{ width: '100%', padding: '11px 12px 11px 34px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 9, fontSize: 12.5, fontFamily: 'var(--font-inter)', color: '#fff', outline: 'none', boxSizing: 'border-box' }}/>
                   </div>
                 ))}
               </div>
@@ -71,17 +73,20 @@ export default function HomeCTAv2() {
                 <div style={{ position: 'absolute', left: 12, top: 12 }}>
                   <svg width='15' height='15' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='18' height='18' rx='2' stroke='#1B91FF' strokeWidth='1.5'/><path d='M3 9h18M9 3v6' stroke='#1B91FF' strokeWidth='1.5' strokeLinecap='round'/></svg>
                 </div>
-                <textarea rows={3} placeholder='Describe your sealing requirement...' style={{ width: '100%', padding: '11px 12px 11px 34px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 9, fontSize: 12.5, fontFamily: 'var(--font-inter)', color: '#fff', outline: 'none', resize: 'none', boxSizing: 'border-box' }}/>
+                <textarea name='message' required minLength={10} maxLength={3500} aria-label='Describe your sealing requirement' rows={3} placeholder='Describe your sealing requirement...' style={{ width: '100%', padding: '11px 12px 11px 34px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 9, fontSize: 12.5, fontFamily: 'var(--font-inter)', color: '#fff', outline: 'none', resize: 'none', boxSizing: 'border-box' }}/>
               </div>
-              <button style={{ width: '100%', background: '#1B91FF', color: '#fff', border: 'none', borderRadius: 9, padding: '13px', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-barlow)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 12 }}>
-                Request a Quote
+              <button type='submit' disabled={sending} style={{ width: '100%', background: '#1B91FF', color: '#fff', border: 'none', borderRadius: 9, padding: '13px', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-barlow)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 12 }}>
+                {sending ? 'Sending...' : 'Request a Quote'}
                 <svg width='15' height='15' viewBox='0 0 14 14' fill='none'><path d='M3 7H11M7 3L11 7L7 11' stroke='#fff' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round'/></svg>
               </button>
+              <input name='website' type='text' tabIndex={-1} autoComplete='off' aria-hidden='true' style={{ position: 'absolute', left: '-9999px', height: 0, opacity: 0 }} />
+              {feedback && <p role='status' aria-live='polite' style={{ fontSize: 13, margin: '0 0 12px', color: feedback.success ? '#B7F0C3' : '#FFD4D4', lineHeight: 1.55 }}>{feedback.text}</p>}
+              <p style={{ textAlign: 'center', margin: '0 0 10px', color: 'rgba(255,255,255,0.7)', fontSize: 12 }}>Or <a href='mailto:info@ssinternationalpolymers.com' style={{ color: '#FFFFFF', textDecoration: 'underline' }}>email our team directly</a>.</p>
               <div style={{ textAlign: 'center', fontSize: 10.5, color: 'rgba(255,255,255,0.3)', fontFamily: 'var(--font-inter)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                 <svg width='11' height='11' viewBox='0 0 24 24' fill='none'><rect x='5' y='11' width='14' height='10' rx='1' stroke='rgba(255,255,255,0.3)' strokeWidth='1.5'/><path d='M8 11V7a4 4 0 018 0v4' stroke='rgba(255,255,255,0.3)' strokeWidth='1.5' strokeLinecap='round'/></svg>
-                Your information is safe with us. We never share your details.
+                Your enquiry is sent to our business inbox when email delivery is configured.
               </div>
-            </div>
+            </form>
           </div>
         </div>
       </div>

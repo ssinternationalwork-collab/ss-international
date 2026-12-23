@@ -1,8 +1,10 @@
 'use client';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { useEnquiryForm } from '@/hooks/useEnquiryForm';
 
 export default function ContactPage() {
+  const { sending, feedback, submitEnquiry } = useEnquiryForm('contact');
   return (
     <>
       <Nav />
@@ -54,6 +56,7 @@ export default function ContactPage() {
 
             {/* RIGHT — Form */}
             <div style={{ flex: 1, maxWidth: 720, border: '1px solid #e8e8e8', borderRadius: 20, padding: '48px', boxShadow: '0 4px 40px rgba(0,0,0,0.06)' }}>
+              <form onSubmit={submitEnquiry}>
               <div style={{ display: 'flex', gap: 16, marginBottom: 20 }}>
                 {[
                   { label: 'First Name', placeholder: 'First name', type: 'text' },
@@ -61,7 +64,7 @@ export default function ContactPage() {
                 ].map((f, i) => (
                   <div key={i} style={{ flex: 1 }}>
                     <label style={{ fontSize: 12, fontWeight: 600, color: '#555', fontFamily: 'var(--font-inter)', display: 'block', marginBottom: 8, letterSpacing: '0.3px' }}>{f.label}</label>
-                    <input type={f.type} placeholder={f.placeholder} style={{ width: '100%', padding: '12px 16px', border: '1px solid #e0e0e0', borderRadius: 8, fontSize: 14, fontFamily: 'var(--font-inter)', color: '#141414', outline: 'none', boxSizing: 'border-box', background: '#fafafa' }}/>
+                    <input name={i === 0 ? 'firstName' : 'lastName'} type={f.type} required={i === 0} autoComplete={i === 0 ? 'given-name' : 'family-name'} maxLength={90} aria-label={f.label} placeholder={f.placeholder} style={{ width: '100%', padding: '12px 16px', border: '1px solid #e0e0e0', borderRadius: 8, fontSize: 14, fontFamily: 'var(--font-inter)', color: '#141414', outline: 'none', boxSizing: 'border-box', background: '#fafafa' }}/>
                   </div>
                 ))}
               </div>
@@ -72,19 +75,23 @@ export default function ContactPage() {
               ].map((f, i) => (
                 <div key={i} style={{ marginBottom: 20 }}>
                   <label style={{ fontSize: 12, fontWeight: 600, color: '#555', fontFamily: 'var(--font-inter)', display: 'block', marginBottom: 8 }}>{f.label}</label>
-                  <input type={f.type} placeholder={f.placeholder} style={{ width: '100%', padding: '12px 16px', border: '1px solid #e0e0e0', borderRadius: 8, fontSize: 14, fontFamily: 'var(--font-inter)', color: '#141414', outline: 'none', boxSizing: 'border-box', background: '#fafafa' }}/>
+                  <input name={i === 0 ? 'email' : 'subject'} type={f.type} required={i === 0} autoComplete={i === 0 ? 'email' : 'off'} maxLength={180} aria-label={f.label} placeholder={f.placeholder} style={{ width: '100%', padding: '12px 16px', border: '1px solid #e0e0e0', borderRadius: 8, fontSize: 14, fontFamily: 'var(--font-inter)', color: '#141414', outline: 'none', boxSizing: 'border-box', background: '#fafafa' }}/>
                 </div>
               ))}
 
               <div style={{ marginBottom: 28 }}>
                 <label style={{ fontSize: 12, fontWeight: 600, color: '#555', fontFamily: 'var(--font-inter)', display: 'block', marginBottom: 8 }}>Message</label>
-                <textarea rows={6} placeholder='Describe your sealing requirement, profile type, material, dimensions or any other details...' style={{ width: '100%', padding: '12px 16px', border: '1px solid #e0e0e0', borderRadius: 8, fontSize: 14, fontFamily: 'var(--font-inter)', color: '#141414', outline: 'none', resize: 'none', boxSizing: 'border-box', background: '#fafafa' }}/>
+                <textarea name='message' required minLength={10} maxLength={3500} aria-label='Your message' rows={6} placeholder='Describe your sealing requirement, profile type, material, dimensions or any other details...' style={{ width: '100%', padding: '12px 16px', border: '1px solid #e0e0e0', borderRadius: 8, fontSize: 14, fontFamily: 'var(--font-inter)', color: '#141414', outline: 'none', resize: 'none', boxSizing: 'border-box', background: '#fafafa' }}/>
               </div>
 
-              <button style={{ width: '100%', background: '#1B91FF', color: '#fff', border: 'none', borderRadius: 10, padding: '16px', fontSize: 15, fontWeight: 700, letterSpacing: '0.3px', cursor: 'pointer', fontFamily: 'var(--font-barlow)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                Send Message
+              <button type='submit' disabled={sending} style={{ width: '100%', background: '#1B91FF', color: '#fff', border: 'none', borderRadius: 10, padding: '16px', fontSize: 15, fontWeight: 700, letterSpacing: '0.3px', cursor: 'pointer', fontFamily: 'var(--font-barlow)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                {sending ? 'Sending...' : 'Send Message'}
                 <svg width='16' height='16' viewBox='0 0 14 14' fill='none'><path d='M3 7H11M7 3L11 7L7 11' stroke='#fff' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round'/></svg>
               </button>
+              <input name='website' type='text' tabIndex={-1} autoComplete='off' aria-hidden='true' style={{ position: 'absolute', left: '-9999px', height: 0, opacity: 0 }} />
+              {feedback && <p role='status' aria-live='polite' style={{ fontSize: 13, marginTop: 14, lineHeight: 1.6, color: feedback.success ? '#176B37' : '#AE2435' }}>{feedback.text}</p>}
+              <p style={{ fontSize: 12, marginTop: 12, color: '#666' }}>You can also <a href='mailto:info@ssinternationalpolymers.com' style={{ color: '#1B91FF' }}>email us directly</a>.</p>
+              </form>
             </div>
 
           </div>
