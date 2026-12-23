@@ -7,7 +7,6 @@ const links = [
   { label: "Home", href: "/" },
   { label: "Industries", href: "/industries" },
   { label: "Products", href: "/products" },
-  { label: "Quality", href: "/quality-assurance" },
 ];
 
 export default function Nav() {

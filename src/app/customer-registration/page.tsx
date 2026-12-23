@@ -7,9 +7,6 @@ interface POC { name: string; contact: string; email: string; }
 
 const INDUSTRIES = ['Automobile', 'Railways', 'Metro', 'STU (State Transport Undertaking)', 'Bus Body', 'Defence', 'Construction & Infrastructure', 'Architecture', 'Aluminium Sections', 'Electrical', 'Earth Movers', 'HVAC', 'Marine & Shipping', 'Industrial Machinery', 'Engineering', 'Rubber', 'Packaging', 'OEM', 'Government / PSU', 'Other'];
 
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwhtyuEm0feVEcdFCTGDoC-XWK4bvV0eQd6PXrKKARHYDhnDOeP75bD8CEVZrFY6Xi0/exec';
-const DRIVE_FOLDER_ID = '1KfblW_z5y86yK1sKuFmMGpLm0LNeSM-B';
-
 const COUNTRY_CODES = [
   { code: '+91', flag: '🇮🇳', name: 'India', digits: 10 },
   { code: '+93', flag: '🇦🇫', name: 'Afghanistan', digits: 9 },
@@ -241,7 +238,7 @@ function FileInput({ id, done, onDone, onError, label = 'Attach File' }: { id: s
         }
       }} />
       <div onClick={() => document.getElementById(id)?.click()} style={done ? fileDone : fileBtn}>
-        {done ? '✓ Uploaded' : <><UploadIcon />{label}</>}
+        {done ? '✓ Selected' : <><UploadIcon />{label}</>}
       </div>
     </>
   );
@@ -285,6 +282,7 @@ export default function CustomerRegistrationPage() {
   const [showThanks, setShowThanks] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [previewError, setPreviewError] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [gstFileUrl, setGstFileUrl] = useState('');
   const [iecFileUrl, setIecFileUrl] = useState('');
 
@@ -364,34 +362,36 @@ export default function CustomerRegistrationPage() {
   }
 
   async function uploadFileToDrive(file: File, name: string): Promise<string> {
-    return new Promise((resolve) => {
+    const base64 = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = async function(e) {
-        const base64 = (e.target?.result as string).split(',')[1];
-        try {
-          const res = await fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'fileData=' + encodeURIComponent(JSON.stringify({ fileName: name + '_' + file.name, base64, mimeType: file.type, folderId: DRIVE_FOLDER_ID })),
-          });
-          const data = await res.json();
-          resolve(data.url || '');
-        } catch {
-          resolve('');
-        }
+      reader.onload = () => {
+        const value = reader.result;
+        if (typeof value !== 'string' || !value.includes(',')) return reject(new Error('Cannot read the selected file.'));
+        resolve(value.split(',')[1]);
       };
+      reader.onerror = () => reject(new Error('Cannot read the selected file.'));
       reader.readAsDataURL(file);
     });
+    const response = await fetch('/api/customer-registration/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fileName: name + '_' + file.name, base64, mimeType: file.type }),
+    });
+    const result: { url?: string; error?: string } = await response.json();
+    if (!response.ok || !result.url) throw new Error(result.error || 'Document upload failed.');
+    return result.url;
   }
 
   async function handleSubmit() {
-    setShowModal(false);
-    setShowThanks(true);
-
-    (async () => {
-      const gstUrl = gstFile ? await uploadFileToDrive(gstFile, 'GST_' + company) : '';
-      const iecUrl = iecFile ? await uploadFileToDrive(iecFile, 'IEC_' + company) : '';
+    if (uploading) return;
+    setUploading(true);
+    setSubmitError('');
+    try {
+      if (!validate()) throw new Error('Please correct the required fields before submitting.');
+      const gstUrl = gstFileUrl || (gstFile ? await uploadFileToDrive(gstFile, 'GST_' + company) : '');
+      if (!gstUrl) throw new Error('The GST certificate could not be uploaded. Please select the file and retry.');
       setGstFileUrl(gstUrl);
+      const iecUrl = iecFileUrl || (iecFile ? await uploadFileToDrive(iecFile, 'IEC_' + company) : '');
       setIecFileUrl(iecUrl);
 
       const payload = {
@@ -411,26 +411,20 @@ export default function CustomerRegistrationPage() {
         declaration: 'Information is true to best of knowledge',
         privacy: cb3 ? 'Agreed' : 'No',
       };
-
-      const iframe = document.createElement('iframe');
-      iframe.name = 'hidden_iframe';
-      iframe.style.display = 'none';
-      document.body.appendChild(iframe);
-      const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = APPS_SCRIPT_URL;
-      form.target = 'hidden_iframe';
-      form.enctype = 'application/x-www-form-urlencoded';
-      const input = document.createElement('input');
-      input.type = 'hidden'; input.name = 'data'; input.value = JSON.stringify(payload);
-      form.appendChild(input);
-      document.body.appendChild(form);
-      form.submit();
-      setTimeout(() => {
-        if (document.body.contains(form)) document.body.removeChild(form);
-        if (document.body.contains(iframe)) document.body.removeChild(iframe);
-      }, 5000);
-    })();
+      const response = await fetch('/api/customer-registration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result: { ok?: boolean; error?: string } = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Registration could not be verified. Please contact SSI.');
+      setShowModal(false);
+      setShowThanks(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Registration failed. Please email info@ssinternationalpolymers.com.');
+    } finally {
+      setUploading(false);
+    }
   }
 
   if (showThanks) return (
@@ -448,24 +442,11 @@ export default function CustomerRegistrationPage() {
         <img src="/logo_ssi_full.png" alt="SSI" style={{ height: 142, width: 'auto', display: 'block', margin: '0 auto 24px' }} />
         <div style={{ fontSize: 'clamp(48px,7vw,80px)', fontWeight: 900, color: '#0d1b35', fontFamily: 'var(--font-barlow)', textTransform: 'uppercase', letterSpacing: '-3px', marginBottom: 16, lineHeight: 1 }}>THANK YOU</div>
         <div style={{ background: NAVY, color: '#fff', borderRadius: 28, padding: '14px 36px', fontSize: 15, fontWeight: 600, fontFamily: 'var(--font-inter)', marginBottom: 16, display: 'inline-block' }}>We will be in touch &amp; contact you soon</div>
-        <div style={{ fontSize: 14, color: '#888', fontFamily: 'var(--font-inter)', marginBottom: 28 }}>Our team will review your application within 1–2 business days.</div>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginBottom: 24 }}>
-          <a href='https://share.google/9QyRJyCJarsDpP9oP' target='_blank' rel='noopener noreferrer' style={{ width: 48, height: 48, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', boxShadow: '0 2px 8px rgba(0,0,0,0.12)' }}>
-            <svg width='22' height='22' viewBox='0 0 48 48'>
-              <path fill='#FFC107' d='M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z'/>
-              <path fill='#FF3D00' d='M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z'/>
-              <path fill='#4CAF50' d='M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z'/>
-              <path fill='#1976D2' d='M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z'/>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/company/ssinternationalindustries/" target="_blank" rel="noopener noreferrer" style={{ width: 48, height: 48, borderRadius: '50%', background: '#0077b5', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2" fill="#fff"/></svg>
-          </a>
-          <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </div>
+        <div style={{ fontSize: 14, color: '#888', fontFamily: 'var(--font-inter)', marginBottom: 28 }}>Your registration was accepted by the submission service. For questions, email info@ssinternationalpolymers.com.</div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 24 }}>
+          <a href="https://www.linkedin.com/company/ssinternationalindustries/" target="_blank" rel="noopener noreferrer" style={{ color: NAVY, fontWeight: 700, textDecoration: 'underline', fontSize: 14 }}>LinkedIn ↗</a>
         </div>
-        <a href="https://ssinternationalpolymers.com" style={{ background: NAVY, color: '#fff', border: 'none', borderRadius: 28, padding: '13px 36px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-barlow)', textDecoration: 'none', display: 'inline-block' }}>Visit ssinternationalpolymers.com →</a>
+        <a href="/" style={{ background: NAVY, color: '#fff', border: 'none', borderRadius: 28, padding: '13px 36px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-barlow)', textDecoration: 'none', display: 'inline-block' }}>Visit ssinternationalpolymers.com →</a>
       </div>
     </div>
   );
@@ -795,7 +776,7 @@ export default function CustomerRegistrationPage() {
                 {cb3 && <span style={{ color: '#fff', fontSize: 12, fontWeight: 700, lineHeight: 1 }}>✓</span>}
               </span>
               <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.9)', lineHeight: 1.7, fontFamily: 'var(--font-inter)', fontWeight: 600 }}>
-                I have read and agree to the Privacy Policy and Terms & Conditions of SS International Industries LLP and consent to the processing of my information for customer registration, business communication, and statutory compliance purposes. <span style={{ color: '#ff6b6b' }}>*</span>
+                I consent to SS International Industries LLP using the business details and documents I provide to assess my customer registration and contact me about this application. I can ask questions about my information by emailing info@ssinternationalpolymers.com. <span style={{ color: '#ff6b6b' }}>*</span>
               </span>
             </label>
             {e('cb3') && <div style={{ fontSize: 11, color: '#ff6b6b', marginTop: 4, marginLeft: 32 }}>{e('cb3')}</div>}
@@ -818,21 +799,8 @@ export default function CustomerRegistrationPage() {
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <img src='/logo_ssi_full.png' alt='SS International' style={{ height: 142, width: 'auto', display: 'block' }} />
             </div>
-            <div style={{ display: 'flex', gap: 10 }}>
-              <a href='https://share.google/9QyRJyCJarsDpP9oP' target='_blank' rel='noopener noreferrer' style={{ width: 40, height: 40, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
-                <svg width='20' height='20' viewBox='0 0 48 48'>
-                  <path fill='#FFC107' d='M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z'/>
-                  <path fill='#FF3D00' d='M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z'/>
-                  <path fill='#4CAF50' d='M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z'/>
-                  <path fill='#1976D2' d='M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z'/>
-                </svg>
-              </a>
-              <a href="https://www.linkedin.com/company/ssinternationalindustries/" target="_blank" rel="noopener noreferrer" style={{ width: 40, height: 40, borderRadius: '50%', background: '#0077b5', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2" fill="#fff"/></svg>
-              </a>
-              <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <a href="https://www.linkedin.com/company/ssinternationalindustries/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: NAVY, textDecoration: 'underline', fontWeight: 700 }}>LinkedIn ↗</a>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
@@ -903,6 +871,7 @@ export default function CustomerRegistrationPage() {
               <button onClick={handleSubmit} disabled={uploading} style={{ background: NAVY, color: '#fff', border: 'none', borderRadius: 28, padding: '14px 48px', fontSize: 15, fontWeight: 900, cursor: uploading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-barlow)', letterSpacing: '2px', opacity: uploading ? 0.7 : 1 }}>
                 {uploading ? 'UPLOADING FILES...' : 'SUBMIT'}
               </button>
+              {submitError && <p role='alert' style={{ color: '#B42318', fontSize: 13, margin: '12px 0 0', maxWidth: 420, lineHeight: 1.5 }}>{submitError} <a href='mailto:info@ssinternationalpolymers.com' style={{ color: '#1B5FB5' }}>Email SSI</a></p>}
             </div>
           </div>
         </div>
