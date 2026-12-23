@@ -17,7 +17,7 @@ export default function FAQSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section style={{ background: '#ffffff', padding: '100px 72px', fontFamily: 'var(--font-barlow)' }}>
+    <section className="ssi-faq-section" style={{ background: '#ffffff', padding: '100px 72px', fontFamily: 'var(--font-barlow)' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
 
         {/* Header */}

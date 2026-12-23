@@ -2,7 +2,7 @@
 
 export default function HomeCTAv2() {
   return (
-    <section style={{ background: '#f5f5f3', padding: '56px 72px', fontFamily: 'var(--font-barlow)' }}>
+    <section className="ssi-home-cta" style={{ background: '#f5f5f3', padding: '56px 72px', fontFamily: 'var(--font-barlow)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{
           borderRadius: 24, overflow: 'hidden',

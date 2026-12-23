@@ -31,6 +31,7 @@ export default function AboutTimelineC() {
 
   return (
     <section
+      className="ssi-about-timeline"
       ref={containerRef}
       style={{
         background: "#141414",

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 export default function AboutFounder() {
   return (
-    <section style={{ background: '#0f0f0f', padding: '40px 72px', fontFamily: 'var(--font-barlow)', minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+    <section className="ssi-about-founder" style={{ background: '#0f0f0f', padding: '40px 72px', fontFamily: 'var(--font-barlow)', minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '0.8fr 1fr', gap: 80, alignItems: 'center' }}>
 

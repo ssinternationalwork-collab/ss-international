@@ -1,7 +1,7 @@
 'use client';
 export default function Footer() {
   return (
-    <footer style={{ background: '#e7ecf5', fontFamily: 'var(--font-inter)' }}>
+    <footer className="ssi-footer" style={{ background: '#e7ecf5', fontFamily: 'var(--font-inter)' }}>
       {/* Main footer grid */}
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '64px 72px 40px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr 1fr', gap: 48, marginBottom: 56 }}>
@@ -50,7 +50,7 @@ export default function Footer() {
           <div>
             <h4 style={{ fontSize: 13, fontWeight: 700, color: '#141414', letterSpacing: '2px', textTransform: 'uppercase', margin: '0 0 20px' }}>Company</h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {['About Us', 'Who We Are', 'Capabilities', 'Global Presence', 'Contact Us'].map(item => (
+              {['Capabilities', 'Global Presence', 'Contact Us'].map(item => (
                 <li key={item}><a href='#' style={{ fontSize: 16, color: '#666', textDecoration: 'none', transition: 'color 0.2s' }}
                   onMouseEnter={e => e.currentTarget.style.color = '#141414'}
                   onMouseLeave={e => e.currentTarget.style.color = '#666'}

@@ -51,6 +51,7 @@ export default function AboutHero() {
 
   return (
     <div
+      className="ssi-about-hero"
       ref={containerRef}
       style={{
         position: "relative",

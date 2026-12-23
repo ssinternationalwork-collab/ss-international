@@ -6,7 +6,7 @@ export default function ContactPage() {
   return (
     <>
       <Nav />
-      <main style={{ fontFamily: 'var(--font-barlow)', background: '#fff', minHeight: '100vh' }}>
+      <main className="ssi-contact-page" style={{ fontFamily: 'var(--font-barlow)', background: '#fff', minHeight: '100vh' }}>
         <section style={{ padding: '120px 72px 80px' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', gap: 80, alignItems: 'flex-start', justifyContent: 'space-between' }}>
 

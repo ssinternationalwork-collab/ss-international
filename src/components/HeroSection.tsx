@@ -43,7 +43,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section style={{
+    <section className="ssi-home-hero" style={{
       minHeight: "100vh",
       position: "relative",
       overflow: "hidden",
@@ -159,7 +159,7 @@ export default function HeroSection() {
           transform: loaded ? "translateY(0)" : "translateY(16px)",
           transition: "opacity 0.7s ease 0.85s, transform 0.7s ease 0.85s",
         }}>
-          <button style={{
+          <a href='/products' style={{
             background: "#1B91FF", color: "#fff", border: "none",
             padding: "16px 36px", fontSize: 13, fontWeight: 700,
             letterSpacing: "0.5px", textTransform: "none",
@@ -181,7 +181,7 @@ export default function HeroSection() {
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M3 7H11M7 3L11 7L7 11" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-          </button>
+          </a>
         </div>
       </div>
 

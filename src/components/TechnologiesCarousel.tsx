@@ -20,7 +20,7 @@ export default function TechnologiesCarousel() {
   const [active, setActive] = useState(0);
 
   return (
-    <section style={{ background: '#0f0f0f', padding: '100px 72px', fontFamily: 'var(--font-barlow)' }}>
+    <section className="ssi-tech-section" style={{ background: '#0f0f0f', padding: '100px 72px', fontFamily: 'var(--font-barlow)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
 
         {/* Header */}
@@ -41,6 +41,10 @@ export default function TechnologiesCarousel() {
               <div
                 key={f.id}
                 onMouseEnter={() => setActive(i)}
+                onClick={() => setActive(i)}
+                onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setActive(i); } }}
+                role='button'
+                tabIndex={0}
                 style={{
                   borderTop: '1px solid rgba(255,255,255,0.08)',
                   padding: '0',

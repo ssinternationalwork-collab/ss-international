@@ -1,0 +1,138 @@
+
+/* SSI responsive layer: overrides fixed desktop inline layouts at safe breakpoints. */
+html, body { max-width: 100%; overflow-x: clip; }
+img, video { max-width: 100%; }
+input, textarea, select { max-width: 100%; }
+
+.ssi-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; min-height: 120px; padding: 0 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid #E8E8E8; font-family: var(--font-barlow); }
+.ssi-nav-logo { display: flex; align-items: center; width: max-content; }
+.ssi-nav-logo img { width: auto; height: 92px; object-fit: contain; display: block; }
+.ssi-nav-links { display: flex; align-items: center; gap: 40px; }
+.ssi-nav-links a { color: #555; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; padding: 9px 0; }
+.ssi-nav-links a:hover, .ssi-nav-links a:focus-visible { color: #141414; border-bottom-color: #1B91FF; }
+.ssi-nav-cta { justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 50px; background: #1B91FF; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.ssi-nav-cta:hover, .ssi-nav-cta:focus-visible { background: #0f7ae0; }
+.ssi-nav-toggle, .ssi-nav-mobile { display: none; }
+.ssi-nav-toggle { border: 1px solid #E8E8E8; border-radius: 50px; width: 48px; height: 48px; align-items: center; justify-content: center; background: #FFFFFF; color: #141414; cursor: pointer; }
+.ssi-nav-mobile[hidden] { display: none !important; }
+.ssi-nav-mobile a { display: flex; align-items: center; justify-content: space-between; color: #141414; text-decoration: none; min-height: 52px; font-size: 18px; font-weight: 700; border-bottom: 1px solid #E8E8E8; }
+.ssi-nav-mobile a span { color: #1B91FF; }
+.ssi-nav-mobile .ssi-nav-mobile-contact { background: #1B91FF; color: #fff; padding: 16px 22px; border-radius: 50px; margin-top: 16px; justify-content: center; gap: 12px; text-transform: uppercase; font-size: 13px; }
+.ssi-nav-mobile .ssi-nav-mobile-contact span { color: #fff; }
+.ssi-nav a:focus-visible, .ssi-nav button:focus-visible { outline: 3px solid #1B91FF; outline-offset: 3px; }
+
+@media (max-width: 1200px) {
+  .ssi-nav { padding: 0 36px; min-height: 96px; }
+  .ssi-nav-logo img { height: 74px; }
+  .ssi-nav-links { gap: 22px; }
+  .ssi-brand-section, .ssi-home-industries, .ssi-tech-section, .ssi-faq-section, .ssi-global-reach, .ssi-about-story, .ssi-about-founder { padding-left: 36px !important; padding-right: 36px !important; }
+  .ssi-products-preview > div:first-child { padding-left: 36px !important; padding-right: 36px !important; }
+  .ssi-home-cta { padding-left: 36px !important; padding-right: 36px !important; }
+  .ssi-footer > div:first-child { padding-left: 36px !important; padding-right: 36px !important; }
+  .ssi-footer > div:first-child > div:first-child { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 32px !important; }
+  .ssi-footer > div:first-child > div:first-child > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 960px) {
+  .ssi-nav { min-height: 80px; padding: 0 24px; grid-template-columns: minmax(0, 1fr) auto; }
+  .ssi-nav-logo img { height: 64px; }
+  .ssi-nav-links, .ssi-nav-cta { display: none !important; }
+  .ssi-nav-toggle { display: flex; justify-self: end; }
+  .ssi-nav-mobile:not([hidden]) { position: absolute; display: flex; flex-direction: column; top: 100%; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #E8E8E8; padding: 12px 24px 28px; box-shadow: 0 16px 24px rgba(20,20,20,0.12); max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .ssi-brand-section > div > div:first-child { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .ssi-brand-section > div > div:last-child { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+  .ssi-brand-section > div > div:first-child > div:last-child { height: 400px !important; }
+  .ssi-home-industries > div:nth-child(2) { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .ssi-tech-section [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; gap: 36px !important; }
+  .ssi-tech-section h2 { margin-bottom: 40px !important; }
+  .ssi-home-cta > div > div:first-child { grid-template-columns: 1fr !important; }
+  .ssi-home-cta > div > div:first-child > div { padding: 32px !important; }
+  .ssi-home-cta [style*="gap: 26px"] { flex-wrap: wrap !important; gap: 16px !important; }
+  .ssi-about-hero > div:first-of-type { padding-left: 24px !important; padding-right: 24px !important; }
+  .ssi-about-story > div:first-child, .ssi-about-story > div[style*="margin-top: 16px"] { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .ssi-about-story > div[style*="margin-top: 80px"] { padding: 36px !important; }
+  .ssi-about-founder { min-height: 0 !important; }
+  .ssi-about-founder > div > div:first-child { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .ssi-about-founder > div > div:first-child > div:first-child { max-width: 460px; }
+  .ssi-about-timeline > div:first-child, .ssi-about-timeline > div:nth-child(2) { padding-left: 24px !important; padding-right: 24px !important; }
+  .ssi-contact-page > section { padding: 140px 32px 72px !important; }
+  .ssi-contact-page > section > div { flex-direction: column !important; gap: 36px !important; }
+  .ssi-contact-page > section > div > div { width: 100% !important; max-width: none !important; }
+  .ssi-catalog-page > section, .ssi-detail-page > section { padding-left: 32px !important; padding-right: 32px !important; }
+  .ssi-catalog-page section [style*="grid-template-columns: repeat(4"] { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .ssi-catalog-page section [style*="grid-template-columns: repeat(3"] { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .ssi-detail-page section [style*="grid-template-columns: repeat(5"],
+  .ssi-detail-page section [style*="grid-template-columns: repeat(3"] { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .ssi-detail-page section [style*="grid-template-columns: 0.8fr"], .ssi-detail-page section [style*="grid-template-columns: 0.78fr"], .ssi-detail-page section [style*="grid-template-columns: 0.82fr"], .ssi-detail-page section [style*="grid-template-columns: 0.9fr"], .ssi-detail-page section [style*="grid-template-columns: 0.92fr"], .ssi-detail-page section [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .ssi-catalog-page section [style*="grid-template-columns: 1.35fr"], .ssi-catalog-page section [style*="grid-template-columns: 1.28fr"], .ssi-catalog-page section [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; gap: 30px !important; }
+  .ssi-detail-page section > div[style*="justify-content: space-between"] { flex-direction: column !important; align-items: flex-start !important; gap: 28px !important; }
+  .ssi-detail-page section [style*="grid-template-columns: 160px 1fr"] { grid-template-columns: 1fr !important; gap: 8px !important; }
+}
+@media (max-width: 600px) {
+  .ssi-nav { min-height: 72px; padding: 0 16px; }
+  .ssi-nav-logo img { height: 56px; }
+  .ssi-nav-toggle { width: 44px; height: 44px; }
+  .ssi-nav-mobile:not([hidden]) { padding: 8px 20px 24px; max-height: calc(100dvh - 72px); }
+  .ssi-brand-section, .ssi-home-industries, .ssi-tech-section, .ssi-faq-section, .ssi-global-reach, .ssi-about-story, .ssi-about-founder { padding: 64px 20px !important; }
+  .ssi-home-hero { min-height: 90svh !important; }
+  .ssi-home-hero > div[style*="flex: 1"] { padding: 120px 16px 52px !important; }
+  .ssi-home-hero [style*="clamp(52px,7vw,96px)"] { font-size: clamp(26px,7.6vw,42px) !important; letter-spacing: -1px !important; }
+  .ssi-home-hero [style*="height: clamp(52px,7vw,96px)"] { height: 44px !important; }
+  .ssi-home-hero p { font-size: 13px !important; margin-top: 24px !important; line-height: 1.65 !important; }
+  .ssi-home-hero > div:last-of-type { display: none !important; }
+  .ssi-brand-section > div > div:first-child > div:last-child { height: 280px !important; gap: 8px !important; }
+  .ssi-brand-section > div > div:last-child { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .ssi-brand-section > div > div:last-child > div { padding: 20px 8px !important; }
+  .ssi-home-industries > div:nth-child(2) { grid-template-columns: 1fr !important; }
+  .ssi-home-industries > div:nth-child(2) > div { height: 310px !important; }
+  .ssi-home-industries .card-extra { opacity: 1 !important; transform: none !important; }
+  .ssi-products-preview { padding-top: 72px !important; padding-bottom: 56px !important; }
+  .ssi-products-preview > div:first-child { padding: 0 20px !important; margin-bottom: 32px !important; }
+  .ssi-products-preview > div:first-child > div { align-items: flex-start !important; flex-direction: column !important; gap: 22px !important; }
+  .ssi-products-preview [data-product-card] { width: min(78vw, 320px) !important; }
+  .ssi-products-preview [style*="padding-left: 72px"] { padding-left: 20px !important; padding-right: 20px !important; }
+  .ssi-products-preview [data-product-card] img { height: 340px !important; }
+  .ssi-products-preview button { width: 38px !important; height: 38px !important; }
+  .ssi-tech-section h2 { margin-bottom: 32px !important; }
+  .ssi-global-reach { min-height: 0 !important; }
+  .ssi-global-reach > div:nth-child(2) { margin-bottom: 8px !important; }
+  .ssi-faq-section [style*="padding: 20px 24px"] { padding: 18px 14px !important; }
+  .ssi-home-cta { padding: 48px 20px !important; }
+  .ssi-home-cta > div > div:first-child > div { padding: 26px 20px !important; }
+  .ssi-home-cta [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  .ssi-home-cta [style*="padding: 28px 28px"] { padding: 24px 16px !important; }
+  .ssi-home-cta input, .ssi-home-cta textarea, .ssi-contact-page input, .ssi-contact-page textarea { font-size: 16px !important; }
+  .ssi-footer > div:first-child { padding: 48px 20px 20px !important; }
+  .ssi-footer > div:first-child > div:first-child { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 30px 20px !important; }
+  .ssi-footer > div:first-child > div:first-child > div:first-child { grid-column: 1 / -1; }
+  .ssi-footer > div:first-child > div:nth-child(2) { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; text-align: left !important; }
+  .ssi-footer > div:first-child > div:first-child a { overflow-wrap: anywhere; }
+  .ssi-about-hero { height: auto !important; }
+  .ssi-about-hero > div:first-of-type { padding: 124px 20px 32px !important; }
+  .ssi-about-hero h1 { font-size: clamp(32px,9vw,44px) !important; letter-spacing: -1.5px !important; }
+  .ssi-about-hero > div:nth-of-type(2) { position: relative !important; top: auto !important; height: 330px !important; overflow: hidden !important; }
+  .ssi-about-hero > div:nth-of-type(2) > div:last-child { grid-template-columns: 1fr 1fr !important; transform: none !important; }
+  .ssi-about-hero > div:nth-of-type(2) > div:last-child > div:nth-child(3) { display: none !important; }
+  .ssi-about-hero > div:nth-of-type(2) > div:last-child > div { margin-top: 0 !important; transform: none !important; }
+  .ssi-about-story [style*="height: 520px"] { height: 320px !important; }
+  .ssi-about-story > div[style*="margin-top: 80px"] { padding: 26px 20px !important; }
+  .ssi-about-story [style*="min-height: 480px"] { min-height: 280px !important; }
+  .ssi-about-story [style*="padding: 48px 48px"], .ssi-about-story [style*="padding: 36px 48px"] { padding: 28px 22px !important; }
+  .ssi-about-timeline > div:first-child { padding: 30px 20px 20px !important; position: relative !important; }
+  .ssi-about-timeline > div:nth-child(2) { padding: 44px 20px !important; }
+  .ssi-contact-page > section { padding: 116px 20px 60px !important; }
+  .ssi-contact-page > section > div > div:last-child { padding: 24px 20px !important; }
+  .ssi-contact-page > section > div > div:last-child > div:first-child { flex-direction: column !important; gap: 16px !important; }
+  .ssi-contact-page > section > div > div:last-child > div:first-child > div { width: 100%; }
+  .ssi-contact-page a { overflow-wrap: anywhere; }
+  .ssi-catalog-page > section, .ssi-detail-page > section { padding-left: 20px !important; padding-right: 20px !important; }
+  .ssi-catalog-page section [style*="grid-template-columns: repeat(4"], .ssi-catalog-page section [style*="grid-template-columns: repeat(3"], .ssi-detail-page section [style*="grid-template-columns: repeat(5"], .ssi-detail-page section [style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
+  .ssi-detail-page section [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  .ssi-detail-page > section:first-child { min-height: min(680px, 85svh) !important; padding-top: 140px !important; }
+  .ssi-detail-page section [style*="padding: 56px 60px"], .ssi-detail-page section [style*="padding: 54px 58px"] { padding: 28px 22px !important; }
+  .ssi-detail-page section [style*="height: 540px"], .ssi-detail-page section [style*="min-height: 520px"] { height: 320px !important; min-height: 0 !important; }
+  .ssi-detail-page section [style*="height: 230px"] { height: 250px !important; }
+  .ssi-detail-page h1, .ssi-catalog-page h1, .ssi-contact-page h1 { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ssi-nav, .ssi-home-industries .card-extra { transition: none !important; }
+}

@@ -20,7 +20,7 @@ const cardVariants = {
 
 export default function IndustriesOverview() {
   return (
-    <main style={{ background: '#F8F8F8', fontFamily: 'var(--font-barlow)' }}>
+    <main className="ssi-catalog-page" style={{ background: '#F8F8F8', fontFamily: 'var(--font-barlow)' }}>
       <section style={{ padding: '190px 72px 96px', background: '#FFFFFF', borderBottom: '1px solid #E8E8E8' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <motion.div

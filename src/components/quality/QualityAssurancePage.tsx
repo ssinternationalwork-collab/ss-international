@@ -23,7 +23,7 @@ const focusAreas = [
 
 export default function QualityAssurancePage() {
   return (
-    <main style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
+    <main className="ssi-detail-page" style={{ background: '#FFFFFF', fontFamily: 'var(--font-barlow)' }}>
       <section style={{ position: 'relative', minHeight: 700, padding: '120px 72px 72px', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
         <img src='https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1800&q=90' alt='Quality inspection and testing' style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(8,10,14,0.28) 0%, rgba(8,10,14,0.82) 100%)' }} />

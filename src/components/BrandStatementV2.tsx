@@ -51,7 +51,7 @@ export default function BrandStatementV2() {
   ];
 
   return (
-    <section ref={sectionRef} style={{ background: '#ffffff', padding: '100px 72px 140px', fontFamily: 'var(--font-barlow)' }}>
+    <section className="ssi-brand-section" ref={sectionRef} style={{ background: '#ffffff', padding: '100px 72px 140px', fontFamily: 'var(--font-barlow)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', position: 'relative' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center', marginBottom: 64 }}>
           <div>
