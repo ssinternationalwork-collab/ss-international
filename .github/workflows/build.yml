@@ -26,3 +26,13 @@ jobs:
         run: npm ci
       - name: Check production build
         run: npm run build
+      - name: Start production server and test routes/forms
+        run: |
+          npm run start -- -p 3100 > /tmp/ssi-next.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:3100/ > /dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/smoke.mjs
